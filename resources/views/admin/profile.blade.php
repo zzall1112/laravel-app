@@ -482,33 +482,3 @@
 </body>
 
 </html>
-```[cite: 3]
-
-<Steps>
-    <Step subtitle="Di folder proyek \laragon\www" title="Simpan Kode ke resources/views/admin/profile.blade.php">
-        Tempelkan kode di atas ke `resources/views/admin/profile.blade.php` bersama perubahan `ProfileController.php`
-        sebelumnya[cite: 3].
-        *Verification:* File `profile.blade.php` tersimpan tanpa error sintaks Blade.
-    </Step>
-    <Step subtitle="Di terminal \laragon\www" title="Commit dan Push ke Branch main">
-        Jalankan perintah berikut untuk mengirim perubahan ke GitHub:
-        ```bash
-        git add app/Http/Controllers/ProfileController.php resources/views/admin/profile.blade.php
-        git commit -m "Tampilkan avatar dari folder public dan fallback gambar"
-        git push origin main
-        ```
-        *Verification:* *Push* ke `origin/main` berhasil dan *commit* baru muncul di repositori.
-    </Step>
-    <Step subtitle="Di dashboard Wasmer & browser" title="Tunggu Ready lalu Upload Ulang Foto Profil">
-        Tunggu *deployment* di Wasmer berstatus **Ready**, buka halaman Detail Profil, *upload* ulang foto profil, lalu
-        tekan `Ctrl + Shift + R`.
-        *Verification:* Foto profil muncul penuh dan status permintaan gambar di tab **Network** bernilai `200`.
-    </Step>
-</Steps>
-
-<ElicitationsGroup message="Langkah lanjutan setelah file di-push:">
-    <Elicitation label="Gambar masih 404"
-        query="Setelah di-push dan di-upload ulang, foto profil masih 404 di Wasmer. Apa yang harus dicek?" />
-    <Elicitation label="Buat file default-avatar.png"
-        query="Bagaimana cara menyiapkan file default-avatar.png di folder public/images/?" />
-</ElicitationsGroup>
