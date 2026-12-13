@@ -1,0 +1,43 @@
+/* ========================================================
+   DEKLARASI 5 FONT LOKAL (WEDDING THEME)
+======================================================== */
+
+/* 1. Font Latin Utama (Untuk Nama Pasangan) */
+@font-face {
+    font-family: 'island moment';
+    src: url('Island_Moment.ttf') format('truetype'); /* Ganti dengan nama filemu */
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* 2. Font Serif Body (Untuk Teks Cerita/Keterangan) */
+@font-face {
+    font-family: 'jim nightshade';
+    src: url('JimNightshade.ttf') format('truetype'); /* Ganti dengan nama filemu */
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* 3. Font Sans Modern (Untuk Tombol & Detail Acara) */
+@font-face {
+    font-family: 'jersey';
+    src: url('Jersey10.ttf') format('truetype'); /* Ganti dengan nama filemu */
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* 4. Font Inisial (Khusus untuk Huruf L & S) */
+@font-face {
+    font-family: 'jomhuria';
+    src: url('Jomhuria.ttf') format('truetype'); /* Ganti dengan nama filemu */
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* 5. Font Aksen/Quote (Untuk Kutipan Ayat atau Pesan) */
+@font-face {
+    font-family: 'piazzolla';
+    src: url('Piazzolla.ttf') format('truetype'); /* Ganti dengan nama filemu */
+    font-weight: normal;
+    font-style: italic;
+}

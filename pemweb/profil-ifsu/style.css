@@ -1,0 +1,164 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+header {
+    background-color: #00ffff;
+    color: white;
+    padding: 20px 0;
+    text-align: center;
+}
+
+header h1 {
+    margin-bottom: 5px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    background-color: #00ffff;
+    align-items: center;
+
+}
+
+nav ul li {
+    margin: 0 15px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+    display: block;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1), 0 8px 16px rgba(0, 0, 0, 0.2);
+    border-radius: 5px;
+}
+
+nav ul li a:hover {
+    background-color: #009595;
+    border-radius: 5px;
+}
+
+main {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+#row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-between;
+}
+
+.konten1,
+.profil {
+    flex: 1;
+    min-width: 300px;
+    background-color: #ccc38f;
+    padding: 30px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.program {
+    background-color: #ccc38f;
+    padding: 30px;
+    text-align: center;
+
+    margin-top: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+    margin-left: 50px;
+    text-align: left;
+}
+
+ul {
+    list-style-type: none;
+    padding-left: 20px;
+}
+
+footer {
+    background-color: #00ffff;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    width: 100%;
+    position: sticky;
+    bottom: 0;
+
+}
+
+.galeri {
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    padding: 20px;
+}
+
+.galeri .poto {
+    border: 2px solid red;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+
+
+}
+
+.galeri img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.galeri .poto:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(226, 35, 35, 0.3);
+}
+
+.tanda { 
+    display: flex;
+}
+
+.prodi {
+    background-color: #ccc38f;
+    padding: 20px;
+    text-align: center;
+ 
+    margin-top: 30px;
+    border-radius: 10px;
+   box-shadow: 0 0 10px rgba(0, 0, 0, 1);
+    margin-left: 50px;
+    text-align: left;
+}
+
+.jurusan {
+    background-color: #ccc38f;
+    padding: 30px;
+    text-align: center;
+    list-style: ;
+    margin-top: 30px;
+    border-radius: 10px;
+   box-shadow: 0 0 10px rgba(0, 0, 0, 2);
+    margin-left: 50px;
+    text-align: left;
+    display: flex;
+    gap: 10px;
+
+}
+
+.dkv {
+    vertical-align: middle;
+}

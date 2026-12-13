@@ -1,0 +1,214 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "admin",
+      "password": "12345",
+      "nama": "Administrator",
+      "role": "admin"
+    },
+    {
+      "id": 2,
+      "username": "kasir",
+      "password": "kasir123",
+      "nama": "Kasir",
+      "role": "kasir"
+    }
+  ],
+
+  "produk": [
+    {
+      "id": 1,
+      "nama": "Indomie Goreng Spesial",
+      "harga": 1000,
+      "stok": 43,
+      "kategori": "Makanan"
+    },
+    {
+      "id": 2,
+      "nama": "Teh Botol Sosro",
+      "harga": 5000,
+      "stok": 30,
+      "kategori": "Minuman"
+    },
+    {
+      "id": 3,
+      "nama": "Aqua 600ml",
+      "harga": 4000,
+      "stok": 50,
+      "kategori": "Minuman"
+    },
+    {
+      "id": 4,
+      "nama": "Chitato",
+      "harga": 10000,
+      "stok": 20,
+      "kategori": "Snack"
+    },
+    {
+      "id": 5,
+      "nama": "SilverQueen",
+      "harga": 15000,
+      "stok": 15,
+      "kategori": "Snack"
+    },
+    {
+      "id": 6,
+      "nama": "Oreo",
+      "harga": 8500,
+      "stok": 25,
+      "kategori": "Snack"
+    },
+    {
+      "id": 7,
+      "nama": "Coca Cola",
+      "harga": 7000,
+      "stok": 25,
+      "kategori": "Minuman"
+    },
+    {
+      "id": 8,
+      "nama": "Roti Coklat",
+      "harga": 6000,
+      "stok": 20,
+      "kategori": "Makanan"
+    }
+  ],
+
+  "kategori": [
+    {
+      "id": 1,
+      "nama": "Makanan",
+      "deskripsi": "Produk makanan"
+    },
+    {
+      "id": 2,
+      "nama": "Minuman",
+      "deskripsi": "Produk minuman"
+    },
+    {
+      "id": 3,
+      "nama": "Snack",
+      "deskripsi": "Produk makanan ringan"
+    }
+  ],
+
+  "keranjang": [
+    {
+      "id": 1,
+      "produkId": 1,
+      "nama": "Indomie Goreng Spesial",
+      "harga": 1000,
+      "jumlah": 2,
+      "subtotal": 2000
+    },
+    {
+      "id": 2,
+      "produkId": 2,
+      "nama": "Teh Botol Sosro",
+      "harga": 5000,
+      "jumlah": 1,
+      "subtotal": 5000
+    },
+    {
+      "id": 3,
+      "produkId": 3,
+      "nama": "Aqua 600ml",
+      "harga": 4000,
+      "jumlah": 1,
+      "subtotal": 4000
+    }
+  ],
+
+  "checkout": [
+    {
+      "id": 1,
+      "subtotal": 10000,
+      "diskon": 0,
+      "total": 10000,
+      "bayar": 15000,
+      "kembalian": 5000,
+      "tanggal": "2026-08-19T03:32:53.503Z"
+    },
+    {
+      "id": 2,
+      "subtotal": 10000,
+      "diskon": 0,
+      "total": 10000,
+      "bayar": 15000,
+      "kembalian": 5000,
+      "tanggal": "2026-08-19T03:35:27.747Z"
+    },
+    {
+      "id": 3,
+      "subtotal": 7000,
+      "diskon": 0,
+      "total": 7000,
+      "bayar": 15000,
+      "kembalian": 8000,
+      "tanggal": "2026-08-19T03:40:00.000Z",
+      "items": [
+        {
+          "id": 1,
+          "produkId": 1,
+          "nama": "Indomie Goreng Spesial",
+          "harga": 3500,
+          "jumlah": 2,
+          "subtotal": 7000
+        }
+      ]
+    }
+  ],
+
+  "login": [
+    {
+      "id": 1,
+      "username": "admin",
+      "password": "12345"
+    },
+    {
+      "id": 2,
+      "username": "kasir",
+      "password": "kasir123"
+    }
+  ],
+
+  "pelanggan": [
+    {
+      "id": 1,
+      "nama": "Andi",
+      "noTelp": "081234567890",
+      "alamat": "Bandung"
+    },
+    {
+      "id": 2,
+      "nama": "Budi",
+      "noTelp": "082345678901",
+      "alamat": "Cimahi"
+    }
+  ],
+
+  "laporan": [
+    {
+      "id": 1,
+      "checkoutId": 1,
+      "total": 10000,
+      "tanggal": "2026-08-19",
+      "status": "Selesai"
+    },
+    {
+      "id": 2,
+      "checkoutId": 2,
+      "total": 10000,
+      "tanggal": "2026-08-19",
+      "status": "Selesai"
+    },
+    {
+      "id": 3,
+      "checkoutId": 3,
+      "total": 7000,
+      "tanggal": "2026-08-19",
+      "status": "Selesai"
+    }
+  ]
+}

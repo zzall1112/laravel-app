@@ -1,0 +1,691 @@
+/* ========================================================
+   BAGIAN 1: CSS DASAR & LAYOUT
+======================================================== */
+@import url('fonts.css');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #333;
+    font-family: 'Font-Serif-Body', serif;
+    color: #3d3d3d;
+    display: flex;
+    justify-content: center;
+}
+
+.mobile-container {
+    width: 100%;
+    max-width: 480px;
+    background-color: #f2f2f2;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    overflow-x: hidden;
+    position: relative;
+}
+
+.section {
+    position: relative;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+/* ========================================================
+   REVISI BAGIAN BACKSOUND CONTROL 
+======================================================== */
+.music-control {
+    position: fixed;
+    bottom: 20px;
+    right: 30px;
+    z-index: 1000;
+    width: 50px;
+    height: 50px;
+    background: rgba(201, 166, 80, 0.8);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    border: 2px solid #fff;
+    animation: pulse 2s infinite;
+}
+
+.music-control span {
+    font-size: 24px;
+}
+
+/* ========================================================
+   BAGIAN BARU: CSS COVER UNDANGAN (FULL FIX)
+======================================================== */
+body.no-scroll {
+    overflow: hidden;
+}
+
+.cover-section {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 480px;
+    height: 100%;
+    background-image: url('serasi.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1), opacity 1s ease;
+}
+
+.cover-content {
+    background-color: transparent;
+    width: 100%;
+    max-width: 480px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    position: relative;
+    z-index: 5;
+}
+
+.cover-content h1 {
+    color: #c9a650 !important;
+    text-shadow:
+        1px 1px 0 #fff, -1px -1px 0 #fff,
+        1px -1px 0 #fff, -1px 1px 0 #fff,
+        0 0 15px rgba(255, 255, 255, 0.9);
+}
+
+.cover-content p {
+    color: #c9a650 !important;
+    font-size: 22px;
+    font-weight: 900;
+    text-shadow:
+        1px 1px 0 #fff, -1px -1px 0 #fff,
+        1px -1px 0 #fff, -1px 1px 0 #fff,
+        0 0 15px rgba(255, 255, 255, 0.9);
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+.btn-buka-cover {
+    background-color: #333;
+    color: #e3bc83;
+    text-shadow: none;
+    border: none;
+    padding: 12px 35px;
+    border-radius: 30px;
+    font-family: 'Poppins', cursive;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    animation: pulse 2s infinite;
+    margin-top: 10px;
+}
+
+.btn-buka-cover:hover {
+    background-color: #c9a650;
+    color: #fff;
+}
+
+.cover-sembunyi {
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ========================================================
+   BAGIAN 2: HERO SECTION 
+======================================================== */
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.mawar-satu {
+    width: 150px;
+    height: auto;
+    margin: 0 10px;
+    animation: float 4s ease-in-out infinite;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.mawar-dua {
+    width: 110px;
+    height: auto;
+    margin-left: 8px;
+    animation: float 4s ease-in-out infinite;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.mawar-tengah {
+    width: 120px;
+    height: auto;
+    margin: 0 10px;
+    animation: float 4s ease-in-out infinite;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.huruf {
+    font-family: 'island moment', cursive;
+    font-size: 80px;
+    font-weight: bold;
+    color: #c9a650;
+    display: inline-block;
+    position: relative;
+}
+
+.huruf-l {
+    margin-right: 10px;
+}
+
+.huruf-s {
+    margin-left: 10px;
+}
+
+.border-bunga {
+    position: absolute;
+    width: 90%;
+    top: 10%;
+    z-index: 1;
+    pointer-events: none;
+    animation: float 5s ease-in-out infinite;
+}
+
+.nama-pasangan {
+    margin-top: 100px;
+    z-index: 2;
+    opacity: 0;
+    animation: fadeInUp 1.5s ease-out forwards;
+}
+
+.nama-pasangan h1 {
+    font-family: 'island moment', cursive;
+    font-size: 64px;
+    color: #c9a650;
+    font-weight: bold;
+}
+
+.nama-pasangan .dan {
+    font-family: 'jim nightshade', cursive;
+    font-size: 70px;
+    color: #c9a650;
+    margin: -30px 0;
+}
+
+.hero-image {
+    width: 80%;
+    margin-top: 5px;
+    z-index: 2;
+    opacity: 0;
+    animation:
+        fadeIn 2s ease-out 0.5s forwards,
+        float-reverse 4s ease-in-out infinite;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    filter: drop-shadow(4px 4px 6px rgba(0, 0, 0, 0.4));
+}
+
+/* ========================================================
+   BAGIAN 3: FOTO & KERTAS SOBEK 
+======================================================== */
+.photo-section,
+.torn-section,
+.schedule-section {
+    padding: 0;
+    background-color: #ebebeb;
+    position: relative;
+}
+
+.full-image {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    image-orientation: from-image;
+}
+
+.inisial-simple {
+    position: relative;
+    z-index: 20;
+    margin-top: 25px;
+    margin-bottom: -60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.inisial-simple img {
+    width: 80px;
+    height: auto;
+    animation: float 4s ease-in-out infinite;
+    margin-bottom: 5px;
+}
+
+.inisial-simple p {
+    font-family: 'jim nightshade';
+    font-size: 40px;
+    font-style: italic;
+    margin: 5px 0 0;
+    font-weight: bold;
+    color: #3d3d3d;
+}
+
+.photo-danau {
+    position: relative;
+    z-index: 1;
+}
+
+/* ========================================================
+   BAGIAN 4: SUSUNAN ACARA & LOKASI
+======================================================== */
+.map-container {
+    width: 95%;
+    max-width: 700px;
+    margin: 20px auto;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
+}
+
+.map-container iframe {
+    display: block;
+    width: 100%;
+    height: 350px;
+    border: none;
+}
+
+.title-acara {
+    font-family: 'jersey', cursive;
+    font-size: 48px;
+    color: #c9a650;
+    font-weight: 400;
+    margin-top: 30px;
+    margin-bottom: 10px;
+}
+
+.list-acara {
+    font-family: 'jomhuria', cursive;
+    list-style: none;
+    font-style: italic;
+    font-size: 30px;
+    margin-bottom: 30px;
+    line-height: 2;
+    padding: 0 20px;
+}
+
+.quote {
+    font-family: 'jim nightshade', cursive;
+    padding: 40px 30px;
+    font-style: italic;
+    font-size: 30px;
+    font-weight: semibold;
+    line-height: 1.6;
+}
+
+.location-section {
+    padding-bottom: 0;
+}
+
+.intro-lokasi {
+    font-family: 'piazzolla', cursive;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    font-family: 'jomhuria', cursive;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.map-image {
+    width: 90%;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.pesan-hati {
+    font-family: 'jomhuria', cursive;
+    font-weight: bold;
+    font-size: 35px;
+    margin-bottom: 30px;
+}
+
+.btn-lokasi {
+    background-color: #e3bc83;
+    color: black;
+    text-decoration: none;
+    padding: 10px 40px;
+    border-radius: 20px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: bold;
+    display: inline-block;
+    transition: background-color 0.3s ease;
+}
+
+.btn-lokasi:hover {
+    background-color: #c9a650;
+}
+
+.bunga-dekorasi-bawah {
+    width: 100%;
+    display: block;
+    margin-top: 40px;
+    animation: float 4s ease-in-out infinite;
+}
+
+/* ========================================================
+   BAGIAN 5: FORM BUKU TAMU (RSVP)
+======================================================== */
+.rsvp-section {
+    padding: 40px 20px 80px;
+}
+
+.bunga-atas-rsvp {
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    animation: float 4s ease-in-out infinite;
+}
+
+.rsvp-section h2 {
+    font-family: 'piazzolla', serif;
+    font-weight: 500;
+    margin-top: 60px;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+}
+
+.form-container {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    text-align: left;
+    margin-bottom: 30px;
+    position: relative;
+    z-index: 5;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    font-family: 'Lora', serif;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.input-group input,
+.input-group textarea {
+    width: 100%;
+    padding: 8px 0;
+    border: none;
+    border-bottom: 1px solid #333;
+    font-family: 'Lora', serif;
+    background: transparent;
+    outline: none;
+}
+
+.input-group textarea {
+    border: 1px solid #333;
+    padding: 10px;
+    border-radius: 4px;
+    resize: none;
+}
+
+.btn-gift {
+    display: block;
+    width: 100%;
+    background-color: #aa68ab;
+    color: #000;
+    font-style: italic;
+    font-family: 'Poppins', sans-serif;
+    font-weight: bold;
+    font-size: 16px;
+    text-align: center;
+    text-decoration: none;
+    padding: 12px 0;
+    margin: 20px 0;
+    border-radius: 5px;
+    box-sizing: border-box;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-gift:hover {
+    background-color: #965a97;
+}
+
+.button-group {
+    display: flex;
+    justify-content: space-between;
+}
+
+.btn-reset,
+.btn-kirim {
+    width: 48%;
+    padding: 12px;
+    border: none;
+    font-family: 'Poppins', sans-serif;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.btn-reset {
+    background-color: #e74c3c;
+}
+
+.btn-kirim {
+    background-color: #8cc63f;
+}
+
+/* ========================================================
+   BAGIAN 6: KEYFRAMES UNTUK ANIMASI
+======================================================== */
+@keyframes float {
+    0% {
+        transform: translateY(0px) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(2deg);
+    }
+
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+}
+
+@keyframes float-reverse {
+    0% {
+        transform: translateY(0px) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(10px) rotate(-2deg);
+    }
+
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(201, 166, 80, 0.7);
+    }
+
+    70% {
+        transform: scale(1.1);
+        box-shadow: 0 0 10px 10px rgba(201, 166, 80, 0);
+    }
+
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(201, 166, 80, 0);
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+    visibility: hidden;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+}
+
+/* ========================================================
+   BAGIAN 7: POPUP STORY (UDAH ANTI BADAI)
+======================================================== */
+#story-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.85);
+    z-index: 999999 !important;
+    display: none;
+    /* Diset lewat JS langsung */
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.story-card {
+    width: 85%;
+    max-width: 400px;
+    background-color: #f2f2f2;
+    background-image: url('cupid_bg.jpg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 15px;
+    padding: 30px 25px;
+    position: relative;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    transform: scale(0.8);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.story-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 15px;
+    z-index: 1;
+}
+
+.story-title-popup,
+.story-text-popup {
+    position: relative;
+    z-index: 2;
+}
+
+.story-title-popup {
+    font-family: 'island moment', cursive;
+    font-size: 55px;
+    color: #c9a650;
+    margin-bottom: 15px;
+    text-shadow: 1px 1px 0 #fff;
+}
+
+.story-text-popup {
+    font-family: 'Lora', serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #333;
+    text-align: justify;
+}
+
+.close-story {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: #c9a650;
+    color: #fff;
+    border: 2px solid #fff;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 18px;
+    cursor: pointer;
+    z-index: 5;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}

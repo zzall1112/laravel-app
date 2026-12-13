@@ -1,0 +1,31 @@
+body{
+    background: linear-gradient(90deg,pink 0%, rgb(119, 121, 122) 50%, white 100%);
+}
+
+img{
+    width: 150px;
+    height: auto;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+p{
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+}
+table{
+    margin-left: auto;
+    margin-right: auto;
+    background-color: white;
+    border: 1px solid black;
+    border-collapse: collapse;
+    
+}
+
+table,tr,td{
+    border: 1px solid black;
+    text-align: center;
+}
+table,tr,th{
+    border: 1px solid black;
+}

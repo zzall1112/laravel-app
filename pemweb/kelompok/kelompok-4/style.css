@@ -1,0 +1,107 @@
+.text {
+    text-align: center;
+
+}
+
+.content {
+    align-content: center;
+}
+
+body {
+    background: linear-gradient(90deg,pink 0%, rgb(111, 110, 110) 50%, white 100%);
+}
+
+
+p {
+    text-align: justify;
+}
+
+h2 {
+    color: ;
+    font-style: italic;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+img {
+    height: auto;
+    width: 200px;
+    position: right;
+}
+
+h1 {
+    font-family: 'Roboto', sans-serif;
+
+}
+
+.pict1 {
+
+    margin-inline-end: 12px;
+    padding: auto;
+    position:;    margin-left: 15%;
+    height: auto;
+    width: 100px;
+    border-radius: 25%;
+}
+
+.pict2 {
+
+    margin-inline-end: 12px;
+    padding: auto;
+    position: ;
+    margin-left: 15%;
+    height: auto;
+    width: 100px;
+    border-radius: 20%;
+}
+
+.pict3 {
+
+    margin-inline-end: 12px;
+    padding: auto;
+    position: ;
+    margin-left: 15%;
+    height: auto;
+    width: 100px;
+    border-radius: 25%;
+}
+
+.pict4 {
+
+    margin-inline-end: 12px;
+    padding: auto;
+    position: ;
+    margin-left: 15%;
+    height: auto;
+    width: 100px;
+    border-radius: 20%;
+}
+
+.pict5 {
+
+    margin-inline-end: 12px;
+    padding: auto;
+    position: ;
+    margin-left: 15%;
+    height: auto;
+    width: 100px;
+    border-radius: 25%;
+}
+
+.pict6 {
+
+    margin-inline-end: 12px;
+    padding: auto;
+    position: ;
+    margin-left: 15%;
+    height: auto;
+    width: 100px;
+    border-radius: 25%;
+}
+
+.end {
+    text-align: center;
+}
+
+.ig {
+    color: black;
+}

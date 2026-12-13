@@ -1,0 +1,114 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* BACKGROUND */
+body {
+    background: url('bg.jpeg') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* CARD LOGIN */
+.card.login {
+    width: 400px;
+    background: #eaeaea;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* JUDUL */
+.card.login h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* LABEL */
+.card.login label {
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+/* INPUT */
+.card.login input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 20px;
+    border: 1px solid #999;
+    outline: none;
+}
+
+/* BUTTON */
+.btn-green {
+    background: #2bff00;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 20px;
+    margin-top: 15px;
+    cursor: pointer;
+    color: black;
+    font-weight: bold;
+}
+
+.btn-red {
+    background: #ff2d2d;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 20px;
+    margin-top: 15px;
+    margin-left: 10px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+}
+
+/* HOVER */
+.btn-green:hover {
+    background: #22cc00;
+}
+
+.btn-red:hover {
+    background: #cc0000;
+}
+
+/* ========================= */
+/* RESPONSIVE (HP) */
+/* ========================= */
+@media (max-width: 768px) {
+
+    .card.login {
+        width: 90%;
+        padding: 20px;
+        border-radius: 12px;
+    }
+
+    .card.login h1 {
+        font-size: 26px;
+    }
+
+    .card.login input {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    /* BUTTON FULL */
+    .btn-green,
+    .btn-red {
+        width: 100%;
+        margin-left: 0;
+        padding: 12px;
+        font-size: 14px;
+    }
+}

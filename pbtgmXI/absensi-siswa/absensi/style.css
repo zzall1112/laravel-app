@@ -1,0 +1,130 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* BODY + BACKGROUND */
+body {
+    min-height: 100vh;
+    background-image: url("pict/rps.jpeg"); /* ganti sesuai foto */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* OVERLAY GELAP */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 1;
+}
+
+/* CONTAINER UTAMA */
+.container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 420px;
+    padding: 25px;
+    text-align: center;
+    color: #ffffff;
+}
+.welcome-text{
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 250px;
+}
+
+/* TEKS SELAMAT DATANG */
+.welcome-text h1 {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.welcome-text p {
+    font-size: 16px;
+    margin-bottom: 40px;
+}
+
+/* CARD */
+.card {
+    background: rgba(0, 120, 160, 0.85);
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* TOMBOL */
+.btn-mulai {
+    background: #ffffff;
+    color: #0078a0;
+    border: none;
+    padding: 14px 50px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-mulai:hover {
+    background: #f1f1f1;
+}
+
+/* CATATAN */
+.note {
+    margin-top: 15px;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* RESPONSIVE HP KECIL */
+@media (max-width: 480px) {
+    .welcome-text h1 {
+        font-size: 26px;
+    }
+
+    .welcome-text p {
+        font-size: 14px;
+    }
+}
+
+/* BACKGROUND IMG */
+.bg-img {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+/* OVERLAY */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.35);
+    z-index: 1;
+}
+
+/* KONTEN */
+.container {
+    position: relative;
+    z-index: 2;
+}

@@ -1,0 +1,8 @@
+RewriteEngine On
+
+RewriteRule ^(app|config|database|docs)(/|$) - [F,L,NC]
+RewriteRule ^(README\.md|evoting_osis\.sql)$ - [F,L,NC]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]

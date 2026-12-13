@@ -1,0 +1,21 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "nama": "Administrator",
+      "username": "admin",
+      "password": "123"
+    }
+  ],
+  "pengaduan": [
+    {
+      "id": 1,
+      "nama": "Ahmad",
+      "judul": "Jalan Rusak",
+      "isi": "Ada jalan berlubang di RT 02",
+      "kategori": "Infrastruktur",
+      "status": "Menunggu",
+      "tanggal": "2026-09-10"
+    }
+  ]
+}

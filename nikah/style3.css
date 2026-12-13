@@ -1,0 +1,329 @@
+/* RESET & FONT */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Quicksand', sans-serif;
+}
+
+body {
+    background: url('bg.jpeg') no-repeat center center fixed;
+    background-size: cover;
+    background-color: #f4ece6;
+    /* Warna cadangan mirip figma */
+}
+
+/* ========================= */
+/* SIDEBAR */
+/* ========================= */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background: url('sidebar.jpeg') no-repeat;
+    background-size: cover;
+    background-color: #fcf6f5;
+    padding-top: 40px;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 10;
+}
+
+.profile {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 3px solid black;
+    background-color: white;
+    margin-bottom: 30px;
+    overflow: hidden;
+    animation: fadeInDown 0.8s ease;
+}
+
+.profile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.menu {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.menu a {
+    display: block;
+    width: 75%;
+    background: #fadcd9;
+    color: #a36158;
+    margin: 10px 0;
+    padding: 12px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    text-align: center;
+    transition: all 0.3s ease;
+    animation: fadeIn 1s ease;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: #f2c7c2;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.logout {
+    margin-top: auto !important;
+    margin-bottom: 30px !important;
+}
+
+/* ========================= */
+/* MAIN CONTENT */
+/* ========================= */
+.main {
+    margin-left: 250px;
+    padding: 40px;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+/* KOTAK HEADER (Pill Shape Lebar) */
+.header-box {
+    background: #ffffff;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 20px;
+    width: 100%;
+    box-sizing: border-box;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+}
+
+.header-small {
+    width: fit-content;
+    margin-bottom: 20px;
+}
+
+/* ========================= */
+/* TOMBOL ADD & LAINNYA */
+/* ========================= */
+.btn-add {
+    background: #00a2ff;
+    color: white;
+    padding: 8px 25px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-block;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 162, 255, 0.3);
+}
+
+.btn-add:hover {
+    background: #008be5;
+    transform: scale(1.05);
+}
+
+.btn-green {
+    background: #00e676;
+    color: white;
+    padding: 10px 30px;
+    border-radius: 20px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-red {
+    background: #ff3d00;
+    color: white;
+    padding: 10px 30px;
+    border-radius: 20px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-green:hover,
+.btn-red:hover {
+    opacity: 0.8;
+    transform: translateY(-2px);
+}
+
+/* ========================= */
+/* TABEL CARD */
+/* ========================= */
+.card-table {
+    background: #ffffff;
+    border-radius: 15px;
+    width: 100%;
+    box-sizing: border-box;
+    overflow-x: auto;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th {
+    padding: 15px;
+    font-weight: 700;
+    border-bottom: 2px solid #eaeaea;
+    font-size: 14px;
+}
+
+table td {
+    padding: 15px;
+    border-bottom: 1px solid #eaeaea;
+    font-size: 14px;
+    text-align: center;
+}
+
+table th:not(:last-child),
+table td:not(:last-child) {
+    border-right: 1px solid #eaeaea;
+}
+
+/* ========================= */
+/* FORM INPUT CARD */
+/* ========================= */
+.card-form {
+    background: #ffffff;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 30px 40px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.card-form h2 {
+    font-family: serif;
+    /* Menyesuaikan teks judul di Figma */
+    font-size: 24px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.input-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px 15px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 14px;
+}
+
+/* Indikator Titik Hijau */
+.input-keterangan {
+    position: relative;
+}
+
+.dot-green {
+    width: 12px;
+    height: 12px;
+    background: #00e676;
+    border-radius: 50%;
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+/* ========================= */
+/* ANIMASI */
+/* ========================= */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding-bottom: 20px;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .menu a {
+        width: auto;
+        margin: 5px;
+        padding: 8px 15px;
+    }
+}

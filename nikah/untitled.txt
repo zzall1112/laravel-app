@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1200">
+<title>Wedding Gift - Hapid & Febby</title>
+
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style2.css">
+
+<style>
+/* ================= GLOBAL RESET ================= */
+* {
+    box-sizing: border-box; 
+    margin: 0;
+    padding: 0;
+}
+
+/* ================= BODY ================= */
+body {
+    background: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* ================= CONTAINER ================= */
+.mobile-container {
+    width: 100%;
+    max-width: 420px;
+    height: 100vh;    
+    height: 100dvh;   
+    position: relative;
+    overflow: hidden;
+    background: #000;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+/* ================= BACKGROUND ================= */
+.qr-wrapper-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.qr-wrapper-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url('serasi.jpeg') center/cover no-repeat;
+    /* Durasi background dipercepat agar gerakan maju mundur terasa */
+    animation: zoomBG 8s infinite alternate ease-in-out;
+}
+
+.qr-wrapper-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+}
+
+@keyframes zoomBG {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.2); }
+}
+
+/* ================= DEKORASI (BUNGA) ================= */
+@keyframes floatDown {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(15px); }
+}
+
+@keyframes floatCenter {
+    0%, 100% { transform: translate(-50%, 0px); }
+    50% { transform: translate(-50%, -10px); }
+}
+
+@keyframes floatSide {
+    0%, 100% { transform: translate(var(--tx), 0px); }
+    50% { transform: translate(var(--tx), -10px); }
+}
+
+.bunga-atas-qr {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 5;
+    animation: floatDown 4s ease-in-out infinite; /* Bunga atas sekarang gerak */
+}
+
+.mawar-deco {
+    position: absolute;
+    z-index: 5;
+}
+
+.mawar-tc {
+    top: 10%;
+    left: 50%;
+    width: 90px;
+    animation: floatCenter 3s ease-in-out infinite;
+}
+
+.mawar-bl {
+    bottom: 5%;
+    left: 0;
+    width: 100px;
+    --tx: -30%;
+    animation: floatSide 4.5s ease-in-out infinite;
+}
+
+.mawar-br {
+    bottom: 8%;
+    right: 0;
+    width: 90px;
+    --tx: 30%;
+    animation: floatSide 3.5s ease-in-out infinite;
+}
+
+/* ================= KONTEN & ANIMASI PULSE ================= */
+.qr-content-inner {
+    position: absolute;
+    top: 50%; 
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    padding: 0 30px; 
+    z-index: 10;
+    text-align: center;
+}
+
+/* Efek Zoom Maju Mundur (Pulsing) */
+@keyframes pulseA {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes pulseB {
+    0%, 100% { transform: scale(1.05); }
+    50% { transform: scale(0.95); }
+}
+
+/* ================= TEXT & ELEMENTS ================= */
+.judul-qr {
+    font-family: 'island moment', cursive;
+    font-size: 55px;
+    color: #c9a650;
+    text-shadow: 1px 1px 0 #fff;
+    margin-top: -20px;
+    display: block;
+    animation: pulseA 3s infinite ease-in-out; /* Zoom Maju */
+}
+
+.desc-qr {
+    font-family: 'Lora', serif;
+    font-size: 14px;
+    color: #fff;
+    margin: 10px 0 20px;
+    line-height: 1.4;
+    animation: pulseA 3s infinite ease-in-out 0.2s;
+}
+
+.qr-box {
+    display: inline-block;
+    animation: pulseA 3s infinite ease-in-out 0.4s; /* Zoom Maju */
+}
+
+.qr-box img {
+    width: 220px;
+    max-width: 80%; 
+    border-radius: 15px;
+    border: 4px solid #c9a650;
+    box-shadow: 0 0 30px rgba(201,166,80,0.4);
+}
+
+.rek-info {
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    font-weight: 600;
+    margin: 20px 0;
+    animation: pulseA 3s infinite ease-in-out 0.6s;
+}
+
+/* ================= BUTTON (BERLAWANAN) ================= */
+.btn-kembali-qr {
+    display: inline-block;
+    background: #c9a650;
+    color: #fff;
+    padding: 12px 50px;
+    border-radius: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s;
+    /* pulseB membuat tombol mengecil saat elemen lain membesar */
+    animation: pulseB 3s infinite ease-in-out; 
+}
+
+.btn-kembali-qr:hover {
+    background: #b39343;
+    animation-play-state: paused; /* Berhenti pulse saat disentuh */
+}
+
+/* ================= DESKTOP STYLING ================= */
+@media (min-width: 768px) {
+    .mobile-container {
+        border-radius: 20px;
+        height: 90vh; 
+        max-height: 850px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="mobile-container">
+    <div class="qr-wrapper-bg"></div>
+
+    <img src="bunga3.png" class="bunga-atas-qr">
+    
+    <img src="mawar_tengah.png" class="mawar-deco mawar-tc">
+    <img src="mawar_tengah.png" class="mawar-deco mawar-bl">
+    <img src="mawar_tengah.png" class="mawar-deco mawar-br">
+
+    <div class="qr-content-inner">
+        <h2 class="judul-qr">Wedding Gift</h2>
+        <p class="desc-qr">Your presence is the greatest gift, but if you wish to give, we thank you for your kindness.</p>
+        
+        <div class="qr-box">
+            <img src="QR.png" alt="QR Code Payment">
+        </div>
+        
+        <div class="rek-info">
+            <p>DANA: 93600915</p>
+            <p>Scott Reeves</p>
+        </div>
+        
+        <a href="index.php" class="btn-kembali-qr">Back</a>
+    </div>
+</div>
+
+</body>
+</html>

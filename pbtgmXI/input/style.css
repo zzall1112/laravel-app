@@ -1,0 +1,71 @@
+body {
+
+        background: linear-gradient(to right, #a1c4fd, #c2e9fb);
+  
+      text-align: center;
+
+
+    }
+
+    table {
+      margin-left: auto;
+      margin-right: auto;
+      width: 100%;
+      background-color:#e0f7fa;
+      border-collapse: collapse;
+    }
+
+
+
+    
+    .room {
+
+      display: block;
+      margin: 20px auto;
+      padding: 10px 20px;
+      background-color: #009688;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+
+
+    }
+    form {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    tr:nth-child(even) {
+      background-color: #b2ebf2;
+    }
+    .video {
+        color :#00796b;
+      }
+
+      img{
+        width: 300px;
+        height: auto;
+
+      }
+      input[type="text"]{
+      width: 100%;
+      padding: 5px;
+      border: 1px solid #b2dfdb;
+      border-radius: 4px;
+      }
+      .hobi{
+      margin: 2px;
+    
+     
+      }
+      .poster{
+        color:  #00796b;
+      }
+      
+      input[type="radio"]{
+      margin: 5px;
+     
+      
+
+      }

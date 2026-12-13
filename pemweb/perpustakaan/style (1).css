@@ -1,0 +1,112 @@
+/* style.css */
+
+/* Reset dasar */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Comic Sans MS', 'Chalkboard SE', cursive;
+}
+
+/* Latar belakang dan posisi kontainer */
+body {
+  background: #ffe6f2; /* soft pink background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Kotak utama */
+.container {
+  background-color: #fff7fa;
+  padding: 40px 50px;
+  border-radius: 16px;
+  box-shadow: 0 6px 12px rgba(255, 0, 127, 0.15);
+  width: 360px;
+  border: 2px dashed #ff99cc;
+}
+
+/* Judul login */
+h2 {
+  text-align: center;
+  color: #ff1493; /* deep pink */
+  margin-bottom: 25px;
+  font-size: 28px;
+  text-shadow: 1px 1px #ffb6c1;
+}
+
+/* Input form */
+input[type="text"],
+input[type="password"] {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #ff99cc;
+  border-radius: 8px;
+  background-color: #fff0f8;
+  margin-bottom: 18px;
+  transition: all 0.3s ease;
+  font-size: 16px;
+}
+
+/* Efek fokus pada input */
+input[type="text"]:focus,
+input[type="password"]:focus {
+  border-color: #ff69b4;
+  box-shadow: 0 0 8px rgba(255,105,180,0.4);
+  outline: none;
+  background-color: #fff5fb;
+}
+
+/* Tombol */
+input[type="submit"],
+input[type="reset"] {
+  width: 48%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  color: white;
+  font-size: 16px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* Warna tombol login dan cancel */
+input[type="submit"] {
+  background-color: #ff69b4; /* hot pink */
+}
+
+input[type="submit"]:hover {
+  background-color: #ff85c0;
+  transform: translateY(-2px);
+}
+
+input[type="reset"] {
+  background-color: #ff1493; /* deep pink */
+}
+
+input[type="reset"]:hover {
+  background-color: #ff3fa0;
+  transform: translateY(-2px);
+}
+
+/* Mengatur tata letak tombol sejajar */
+.row:last-child {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Placeholder/styling tambahan untuk kesan lucu */
+input::placeholder {
+  color: #ff8fb3;
+  font-style: italic;
+}
+
+.container:before {
+  content: "💕";
+  display: block;
+  text-align: center;
+  font-size: 40px;
+  margin-bottom: 10px;
+}

@@ -1,0 +1,208 @@
+{
+  "playlists": [
+    {
+      "playlist_name": "Playlist Diubah",
+      "creator_id": "u1",
+      "is_collaborative": false,
+      "id": "p1"
+    },
+    {
+      "playlist_name": "Playlist Baru",
+      "creator_id": "u1",
+      "is_collaborative": true,
+      "id": "KX2vph9"
+    },
+    {
+      "id": "p3",
+      "playlist_name": "Lagu Santai",
+      "creator_id": "u1",
+      "is_collaborative": false
+    }
+  ],
+  "songs": [
+    {
+      "message": "Unauthorized / Token tidak valid",
+      "id": "7ZT2AlE"
+    },
+    {
+      "songs": [
+        {
+          "duration": "4:15",
+          "id": "s1"
+        },
+        {
+          "duration": "4:15",
+          "id": "tToT6Ur"
+        },
+        {
+          "message": "Unauthorized / Token tidak valid",
+          "id": "QLZSpUR"
+        },
+        {
+          "message": "Unauthorized / Token tidak valid",
+          "id": "7ZT2AlE"
+        }
+      ],
+      "id": "Y8tJGC9"
+    },
+    {
+      "duration": "3:45",
+      "id": "a8KVVBe"
+    },
+    {
+      "duration": "3:45",
+      "id": "Nkj0S-D"
+    },
+    {
+      "songs": [
+        {
+          "duration": "4:15",
+          "id": "s1"
+        },
+        {
+          "duration": "4:15",
+          "id": "tToT6Ur"
+        },
+        {
+          "message": "Unauthorized / Token tidak valid",
+          "id": "QLZSpUR"
+        },
+        {
+          "message": "Unauthorized / Token tidak valid",
+          "id": "7ZT2AlE"
+        }
+      ],
+      "id": "QVKDBUm"
+    }
+  ],
+  "artists": [
+    {
+      "id": "art1",
+      "name": "Bernadya",
+      "genre": "Pop",
+      "monthly_listeners": 1500000
+    },
+    {
+      "name": "Wak Jemsi",
+      "genre": "Hipdut",
+      "monthly_listeners": 7657657567,
+      "id": "cRfOex5"
+    }
+  ],
+  "albums": [
+    {
+      "judul_album": "Terbaik 2026",
+      "tahun_rilis": 2026,
+      "total_lagu": 10,
+      "id": "a1"
+    }
+  ],
+  "users": [
+    {
+      "id": "u1",
+      "username": "fadli_dev",
+      "email": "fadli@example.com",
+      "subscription_type": "Premium"
+    },
+    {
+      "users": [
+        {
+          "id": "u1",
+          "username": "fadli_dev",
+          "email": "fadli@example.com",
+          "subscription_type": "Premium"
+        }
+      ],
+      "id": "tlKi945"
+    },
+    {
+      "users": [
+        {
+          "id": "u1",
+          "username": "fadli_dev",
+          "email": "fadli@example.com",
+          "subscription_type": "Premium"
+        }
+      ],
+      "id": "D4B6qkp"
+    },
+    {
+      "id": "u4",
+      "username": "fadli_dev",
+      "email": "fadli@example.com",
+      "subscription_type": "Premium"
+    },
+    {
+      "id": "u5",
+      "username": "fadli_dev",
+      "email": "fadli@example.com",
+      "subscription_type": "Premium"
+    },
+    {
+      "id": "u6",
+      "username": "fadli_dev",
+      "email": "fadli@example.com",
+      "subscription_type": "Premium"
+    },
+    {
+      "id": "u7",
+      "username": "fadli_dev",
+      "email": "fadli@example.com",
+      "subscription_type": "Premium"
+    },
+    {
+      "username": "fadli_dev",
+      "email": "fadli@example.com",
+      "subscription_type": "Premium",
+      "id": "bTypvxz"
+    },
+    {
+      "id": "u9",
+      "username": "ijal_dev",
+      "email": "ijl@example.com",
+      "subscription_type": "Free"
+    }
+  ],
+  "podcasts": [
+    {
+      "id": "pod1",
+      "podcast_name": "Belajar Backend Dari Nol",
+      "host": "Tech ID",
+      "episodes_count": 12
+    }
+  ],
+  "favorites": [
+    {
+      "id": "f1",
+      "user_id": "u1",
+      "song_id": "s1",
+      "liked_at": "2026-08-18"
+    },
+    {
+      "user_id": 1,
+      "song_id": 12,
+      "id": "UWjA0xP"
+    }
+  ],
+  "genres": [
+    {
+      "id": "g1",
+      "name": "Pop",
+      "description": "Musik populer"
+    },
+    {
+      "name": "Pop",
+      "id": "MI8iZvM"
+    },
+    {
+      "id": "g3",
+      "name": "Pop",
+      "description": "Musik populer yang mudah dinikmati"
+    },
+    {
+      "id": "g4",
+      "name": "Jazz",
+      "description": "Musik instrumental dan improvisasi"
+    }
+  ]
+}

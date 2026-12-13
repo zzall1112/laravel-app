@@ -1,0 +1,128 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1f1f1f, #3a3a3a);
+    padding: 20px 0;
+}
+
+.login-box {
+    width: 360px;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .35);
+}
+
+.login-box h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #222;
+    font-size: 28px;
+}
+
+label {
+    display: block;
+    margin: 15px 0 6px;
+    color: #444;
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    transition: .3s;
+    background: #f8f8f8;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #c9a227;
+    box-shadow: 0 0 8px rgba(201, 162, 39, .35);
+    background: #fff;
+}
+
+button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #c9a227;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    background: #b38f1d;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(.98);
+}
+
+.btn-register {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 11px;
+    background: transparent;
+    color: #c9a227;
+    border: 1.5px solid #c9a227;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.btn-register:hover {
+    background: #c9a227;
+    color: #fff;
+}
+
+.btn-kembali {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    color: #666;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.btn-kembali:hover {
+    color: #222;
+    text-decoration: underline;
+}
+
+@media(max-width: 400px) {
+    .login-box {
+        width: 90%;
+    }
+}

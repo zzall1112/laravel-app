@@ -1,0 +1,34 @@
+{
+  "kasir": [
+    {
+      "nama_barang": "Mie Ayam Spesial",
+      "harga": 20000,
+      "jumlah": 3,
+      "id": "1"
+    },
+    {
+      "id": "2",
+      "nama_barang": "Bakso",
+      "harga": 12000,
+      "jumlah": 1
+    },
+    {
+      "id": "3",
+      "nama_barang": "Nasi Goreng",
+      "harga": 18000,
+      "jumlah": 2
+    },
+    {
+      "id": "4",
+      "nama_barang": "Es Teh",
+      "harga": 5000,
+      "jumlah": 3
+    },
+    {
+      "nama_barang": "seblak",
+      "harga": 13000,
+      "jumlah": 2,
+      "id": "ojLCywK"
+    }
+  ]
+}
