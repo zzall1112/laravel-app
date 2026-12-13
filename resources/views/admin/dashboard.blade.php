@@ -303,15 +303,7 @@
             </div>
 
             <div class="d-flex gap-2 mb-3 no-print">
-                <form method="POST" action="{{ route('students.import') }}" enctype="multipart/form-data"
-                    class="d-flex align-items-center gap-2 flex-wrap">
-                    @csrf
-                    <label for="student_csv" class="visually-hidden">Pilih berkas CSV siswa</label>
-                    <input id="student_csv" name="student_csv" type="file" accept=".csv,text/csv"
-                        class="form-control form-control-sm" style="max-width: 220px;" required>
-                    <button type="submit" class="btn btn-sm btn-outline-primary"><i
-                            class="fa-solid fa-file-import me-1"></i> Impor CSV</button>
-                </form>
+
                 <a href="{{ route('students.export') }}" class="btn btn-sm btn-outline-primary"><i
                         class="fa-solid fa-file-export me-1"></i> Ekspor CSV</a>
                 <button class="btn btn-sm btn-outline-secondary" type="button" onclick="window.print()"><i

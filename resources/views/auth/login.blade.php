@@ -229,8 +229,7 @@
                                 <div class="d-flex justify-content-between align-items-center mb-1">
                                     <label for="password" class="form-label fw-bold text-dark fs-7 mb-0">Kata
                                         Sandi</label>
-                                    <a href="{{ route('password.request') }}"
-                                        class="text-primary text-decoration-none fs-8 fw-semibold">Lupa Kata Sandi?</a>
+                
                                 </div>
                                 <div class="input-group">
                                     <span class="input-group-text bg-light text-muted border-end-0">
