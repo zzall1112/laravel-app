@@ -1,0 +1,68 @@
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        animation: app-page-enter 240ms ease-out;
+    }
+
+    @keyframes app-page-enter {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    :where(a[href], button, [role="button"], summary, input, select, textarea) {
+        transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease,
+            box-shadow 160ms ease, transform 160ms ease, outline-color 160ms ease;
+    }
+
+    :where(.btn:not(.disabled):not(:disabled), button:not(:disabled), [role="button"], .topbar a, .bottom-nav a):hover {
+        transform: translateY(-1px);
+    }
+
+    :where(.btn:not(.disabled):not(:disabled), button:not(:disabled), a[href], [role="button"], summary):active {
+        transform: scale(0.98);
+    }
+
+    :where(a[href], button, [role="button"], summary, input, select, textarea):focus-visible {
+        outline: 3px solid rgba(18, 59, 145, 0.3);
+        outline-offset: 2px;
+    }
+
+    details[open] > :not(summary) {
+        animation: app-content-enter 180ms ease-out;
+    }
+
+    @keyframes app-content-enter {
+        from {
+            opacity: 0;
+            transform: translateY(4px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
