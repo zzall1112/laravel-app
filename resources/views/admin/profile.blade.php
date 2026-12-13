@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -243,6 +244,7 @@
     </style>
     <link rel="stylesheet" href="{{ asset('css/interactions.css') }}">
 </head>
+
 <body>
     <div class="app-shell">
         <header class="topbar sticky-top">
@@ -254,7 +256,8 @@
                         <small class="text-secondary" style="font-size: .65rem;">Profil Akun</small>
                     </span>
                 </a>
-                <a href="{{ route('profile.show') }}" class="btn btn-sm btn-light border rounded-circle text-primary" aria-label="Profil saya">
+                <a href="{{ route('profile.show') }}" class="btn btn-sm btn-light border rounded-circle text-primary"
+                    aria-label="Profil saya">
                     <i class="fa-solid fa-user"></i>
                 </a>
             </div>
@@ -281,23 +284,31 @@
             @endif
 
             <section class="profile-card p-3 p-md-4 mb-3 text-center">
-                <form method="POST" action="{{ route('profile.avatar.update') }}" enctype="multipart/form-data" class="mx-auto mb-2 d-flex justify-content-center">
+                <form method="POST" action="{{ route('profile.avatar.update') }}" enctype="multipart/form-data"
+                    class="mx-auto mb-2 d-flex justify-content-center">
                     @csrf
                     @method('PUT')
                     <label for="avatar" class="avatar mb-0" role="button" aria-label="Unggah foto profil">
                         @if ($user->avatar_path)
-                            <img src="{{ asset('storage/' . $user->avatar_path) }}" class="avatar-image" alt="Foto profil {{ $user->name }}">
+                            <img src="{{ asset(ltrim($user->avatar_path, '/')) }}" class="avatar-image"
+                                alt="Foto profil {{ $user->name }}"
+                                onerror="this.onerror=null;this.src='{{ asset('images/default-avatar.png') }}';">
                         @else
-                            {{ strtoupper(substr($user->name, 0, 1)) }}
+                            <img src="{{ asset('images/default-avatar.png') }}" class="avatar-image"
+                                alt="Foto profil {{ $user->name }}"
+                                onerror="this.style.display='none';this.nextElementSibling.style.display='inline';">
+                            <span style="display:none;">{{ strtoupper(substr($user->name, 0, 1)) }}</span>
                         @endif
                         <span class="avatar-edit"><i class="fa-solid fa-camera"></i></span>
                     </label>
-                    <input id="avatar" name="avatar" type="file" accept="image/jpeg,image/png,image/webp" class="visually-hidden" onchange="this.form.submit()">
+                    <input id="avatar" name="avatar" type="file" accept="image/jpeg,image/png,image/webp"
+                        class="visually-hidden" onchange="this.form.submit()">
                 </form>
                 <h1 class="h5 fw-bold mb-1">{{ $user->name }}</h1>
                 <div class="text-secondary small mb-2">{{ $user->username ?: $user->email }}</div>
                 <div class="d-flex justify-content-center flex-wrap gap-2 mb-3">
-                    <span class="role-pill"><i class="fa-solid fa-user-shield me-1"></i>{{ ucfirst(str_replace('_', ' ', $user->role ?? 'Pengguna')) }}</span>
+                    <span class="role-pill"><i
+                            class="fa-solid fa-user-shield me-1"></i>{{ ucfirst(str_replace('_', ' ', $user->role ?? 'Pengguna')) }}</span>
                     <span class="active-pill"><i class="fa-solid fa-circle-check me-1"></i>Aktif</span>
                 </div>
 
@@ -337,34 +348,52 @@
                         @method('PUT')
                         <div class="mb-3">
                             <label for="name" class="field-label form-label mb-1">Nama Lengkap</label>
-                            <input id="name" name="name" type="text" class="form-control form-control-sm @error('name') is-invalid @enderror" value="{{ old('name', $user->name) }}" maxlength="255" required autocomplete="name">
-                            @error('name')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            <input id="name" name="name" type="text"
+                                class="form-control form-control-sm @error('name') is-invalid @enderror"
+                                value="{{ old('name', $user->name) }}" maxlength="255" required autocomplete="name">
+                            @error('name')
+                            <div class="invalid-feedback">{{ $message }}</div>@enderror
                         </div>
                         <div class="mb-3">
                             <label for="email" class="field-label form-label mb-1">Email</label>
-                            <input id="email" name="email" type="email" class="form-control form-control-sm @error('email') is-invalid @enderror" value="{{ old('email', $user->email) }}" maxlength="255" required autocomplete="email">
-                            @error('email')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            <input id="email" name="email" type="email"
+                                class="form-control form-control-sm @error('email') is-invalid @enderror"
+                                value="{{ old('email', $user->email) }}" maxlength="255" required autocomplete="email">
+                            @error('email')
+                            <div class="invalid-feedback">{{ $message }}</div>@enderror
                         </div>
                         <div class="mb-3">
                             <label for="username" class="field-label form-label mb-1">Username / NIP</label>
-                            <input id="username" name="username" type="text" class="form-control form-control-sm @error('username') is-invalid @enderror" value="{{ old('username', $user->username) }}" maxlength="255" autocomplete="username">
-                            @error('username')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            <input id="username" name="username" type="text"
+                                class="form-control form-control-sm @error('username') is-invalid @enderror"
+                                value="{{ old('username', $user->username) }}" maxlength="255" autocomplete="username">
+                            @error('username')
+                            <div class="invalid-feedback">{{ $message }}</div>@enderror
                             <div class="field-help mt-1">Boleh dikosongkan jika akun tidak memakai username.</div>
                         </div>
                         <div class="mb-3">
                             <label for="phone" class="field-label form-label mb-1">Nomor telepon</label>
-                            <input id="phone" name="phone" type="tel" class="form-control form-control-sm @error('phone') is-invalid @enderror" value="{{ old('phone', $user->phone) }}" maxlength="32" autocomplete="tel">
-                            @error('phone')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            <input id="phone" name="phone" type="tel"
+                                class="form-control form-control-sm @error('phone') is-invalid @enderror"
+                                value="{{ old('phone', $user->phone) }}" maxlength="32" autocomplete="tel">
+                            @error('phone')
+                            <div class="invalid-feedback">{{ $message }}</div>@enderror
                         </div>
                         <div class="mb-3">
                             <label for="school_name" class="field-label form-label mb-1">Nama sekolah</label>
-                            <input id="school_name" name="school_name" class="form-control form-control-sm @error('school_name') is-invalid @enderror" value="{{ old('school_name', $user->school_name ?: 'SMK Informatika Sumedang') }}" maxlength="255">
-                            @error('school_name')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            <input id="school_name" name="school_name"
+                                class="form-control form-control-sm @error('school_name') is-invalid @enderror"
+                                value="{{ old('school_name', $user->school_name ?: 'SMK Informatika Sumedang') }}"
+                                maxlength="255">
+                            @error('school_name')
+                            <div class="invalid-feedback">{{ $message }}</div>@enderror
                         </div>
                         <div class="mb-3">
                             <label for="school_address" class="field-label form-label mb-1">Alamat sekolah</label>
-                            <textarea id="school_address" name="school_address" rows="2" class="form-control form-control-sm @error('school_address') is-invalid @enderror">{{ old('school_address', $user->school_address) }}</textarea>
-                            @error('school_address')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            <textarea id="school_address" name="school_address" rows="2"
+                                class="form-control form-control-sm @error('school_address') is-invalid @enderror">{{ old('school_address', $user->school_address) }}</textarea>
+                            @error('school_address')
+                            <div class="invalid-feedback">{{ $message }}</div>@enderror
                         </div>
                         <button type="submit" class="btn btn-brand btn-sm w-100 fw-semibold">
                             <i class="fa-solid fa-floppy-disk me-1"></i> Simpan Perubahan Profil
@@ -395,17 +424,22 @@
                         @csrf
                         @method('PUT')
                         <div class="mb-3">
-                            <label for="current_password" class="field-label form-label mb-1">Kata Sandi Saat Ini</label>
-                            <input id="current_password" name="current_password" type="password" class="form-control form-control-sm" required autocomplete="current-password">
+                            <label for="current_password" class="field-label form-label mb-1">Kata Sandi Saat
+                                Ini</label>
+                            <input id="current_password" name="current_password" type="password"
+                                class="form-control form-control-sm" required autocomplete="current-password">
                         </div>
                         <div class="mb-3">
                             <label for="password" class="field-label form-label mb-1">Kata Sandi Baru</label>
-                            <input id="password" name="password" type="password" class="form-control form-control-sm" minlength="8" required autocomplete="new-password">
+                            <input id="password" name="password" type="password" class="form-control form-control-sm"
+                                minlength="8" required autocomplete="new-password">
                             <div class="field-help mt-1">Minimal 8 karakter.</div>
                         </div>
                         <div class="mb-3">
-                            <label for="password_confirmation" class="field-label form-label mb-1">Konfirmasi Kata Sandi Baru</label>
-                            <input id="password_confirmation" name="password_confirmation" type="password" class="form-control form-control-sm" minlength="8" required autocomplete="new-password">
+                            <label for="password_confirmation" class="field-label form-label mb-1">Konfirmasi Kata Sandi
+                                Baru</label>
+                            <input id="password_confirmation" name="password_confirmation" type="password"
+                                class="form-control form-control-sm" minlength="8" required autocomplete="new-password">
                         </div>
                         <button type="submit" class="btn btn-outline-primary btn-sm w-100 fw-semibold">
                             <i class="fa-solid fa-key me-1"></i> Perbarui Kata Sandi
@@ -439,10 +473,42 @@
             <a href="{{ route('achievements.index') }}" class="d-flex flex-column align-items-center gap-1">
                 <i class="fa-solid fa-trophy"></i><span>Prestasi</span>
             </a>
-            <a href="{{ route('profile.show') }}" class="active d-flex flex-column align-items-center gap-1" aria-current="page">
+            <a href="{{ route('profile.show') }}" class="active d-flex flex-column align-items-center gap-1"
+                aria-current="page">
                 <i class="fa-solid fa-user"></i><span>Profil</span>
             </a>
         </nav>
     </div>
 </body>
+
 </html>
+```[cite: 3]
+
+<Steps>
+    <Step subtitle="Di folder proyek \laragon\www" title="Simpan Kode ke resources/views/admin/profile.blade.php">
+        Tempelkan kode di atas ke `resources/views/admin/profile.blade.php` bersama perubahan `ProfileController.php`
+        sebelumnya[cite: 3].
+        *Verification:* File `profile.blade.php` tersimpan tanpa error sintaks Blade.
+    </Step>
+    <Step subtitle="Di terminal \laragon\www" title="Commit dan Push ke Branch main">
+        Jalankan perintah berikut untuk mengirim perubahan ke GitHub:
+        ```bash
+        git add app/Http/Controllers/ProfileController.php resources/views/admin/profile.blade.php
+        git commit -m "Tampilkan avatar dari folder public dan fallback gambar"
+        git push origin main
+        ```
+        *Verification:* *Push* ke `origin/main` berhasil dan *commit* baru muncul di repositori.
+    </Step>
+    <Step subtitle="Di dashboard Wasmer & browser" title="Tunggu Ready lalu Upload Ulang Foto Profil">
+        Tunggu *deployment* di Wasmer berstatus **Ready**, buka halaman Detail Profil, *upload* ulang foto profil, lalu
+        tekan `Ctrl + Shift + R`.
+        *Verification:* Foto profil muncul penuh dan status permintaan gambar di tab **Network** bernilai `200`.
+    </Step>
+</Steps>
+
+<ElicitationsGroup message="Langkah lanjutan setelah file di-push:">
+    <Elicitation label="Gambar masih 404"
+        query="Setelah di-push dan di-upload ulang, foto profil masih 404 di Wasmer. Apa yang harus dicek?" />
+    <Elicitation label="Buat file default-avatar.png"
+        query="Bagaimana cara menyiapkan file default-avatar.png di folder public/images/?" />
+</ElicitationsGroup>

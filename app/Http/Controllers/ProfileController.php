@@ -40,13 +40,21 @@ class ProfileController extends Controller
         ]);
 
         $user = $request->user();
-        $newAvatarPath = $validated['avatar']->store('avatars', 'public');
+        $file = $validated['avatar'];
+        $filename = uniqid('avatar_', true) . '.' . $file->getClientOriginalExtension();
+        $destination = public_path('avatars');
 
-        if ($user->avatar_path) {
-            Storage::disk('public')->delete($user->avatar_path);
+        if (!is_dir($destination)) {
+            mkdir($destination, 0755, true);
         }
 
-        $user->avatar_path = $newAvatarPath;
+        if ($user->avatar_path && file_exists(public_path($user->avatar_path))) {
+            @unlink(public_path($user->avatar_path));
+        }
+
+        $file->move($destination, $filename);
+
+        $user->avatar_path = 'avatars/' . $filename;
         $user->save();
 
         return redirect()->route('profile.show')->with('status', 'Foto profil berhasil diperbarui.');
