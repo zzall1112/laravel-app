@@ -128,13 +128,13 @@
                         <div class="row g-2 mt-3">
                             <div class="col-6">
                                 <div class="bg-blue-dark rounded-3 p-2 text-center border border-white-25">
-                                    <strong class="h6 fw-bold text-white mb-0 d-block">1.280+</strong>
+                                    <strong class="h6 fw-bold text-white mb-0 d-block">{{ number_format($studentCount, 0, ',', '.') }}</strong>
                                     <span class="text-white-50 fs-8 fw-semibold">SISWA TERDAFTAR</span>
                                 </div>
                             </div>
                             <div class="col-6">
                                 <div class="bg-blue-dark rounded-3 p-2 text-center border border-white-25">
-                                    <strong class="h6 fw-bold text-warning mb-0 d-block">342</strong>
+                                    <strong class="h6 fw-bold text-warning mb-0 d-block">{{ number_format($validatedAchievementCount, 0, ',', '.') }}</strong>
                                     <span class="text-white-50 fs-8 fw-semibold">PRESTASI TERVALIDASI</span>
                                 </div>
                             </div>
