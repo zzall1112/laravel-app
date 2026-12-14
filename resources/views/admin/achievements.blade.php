@@ -303,10 +303,14 @@
                         class="btn btn-sm btn-light border rounded-circle text-primary p-0 overflow-hidden d-inline-flex align-items-center justify-content-center"
                         style="width: 38px; height: 38px;" aria-label="Profil akun">
                         @if (Auth::user()->avatar_path)
-                            <img src="{{ asset('storage/' . Auth::user()->avatar_path) }}" class="profile-avatar-image"
-                                alt="Foto profil {{ Auth::user()->name }}">
+                            <img src="{{ asset(ltrim(Auth::user()->avatar_path, '/')) }}" class="profile-avatar-image"
+                                alt="Foto profil {{ Auth::user()->name }}"
+                                onerror="this.onerror=null;this.src='{{ asset('images/default-avatar.png') }}';">
                         @else
-                            <i class="fa-solid fa-user"></i>
+                            <img src="{{ asset('images/default-avatar.png') }}" class="profile-avatar-image"
+                                alt="Foto profil {{ Auth::user()->name }}"
+                                onerror="this.style.display='none';this.nextElementSibling.style.display='inline';">
+                            <i class="fa-solid fa-user" style="display:none;"></i>
                         @endif
                     </a>
                     <a href="{{ route('profile.show') }}" class="d-none d-sm-inline text-secondary small text-decoration-none">{{ Auth::user()->name ?? 'Pengguna' }}</a>
