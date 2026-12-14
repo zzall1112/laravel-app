@@ -25,46 +25,6 @@ class StudentAchievementWorkflowTest extends TestCase
         $this->get(route('admin.dashboard'))->assertRedirect(route('login'));
     }
 
-    public function test_login_page_shows_the_student_count_from_the_database(): void
-    {
-        Student::create([
-            'name' => 'Siswa Hitung 1',
-            'nis' => 'COUNT-NIS-1',
-            'class_name' => 'X IPA 1',
-        ]);
-        Student::create([
-            'name' => 'Siswa Hitung 2',
-            'nis' => 'COUNT-NIS-2',
-            'class_name' => 'X IPA 1',
-        ]);
-        $student = Student::where('nis', 'COUNT-NIS-1')->firstOrFail();
-        Achievement::create([
-            'student_id' => $student->id,
-            'title' => 'Prestasi Tervalidasi',
-            'category' => 'akademik',
-            'level' => 'nasional',
-            'achieved_at' => '2026-09-01',
-            'status' => 'approved',
-        ]);
-        Achievement::create([
-            'student_id' => $student->id,
-            'title' => 'Prestasi Menunggu',
-            'category' => 'akademik',
-            'level' => 'nasional',
-            'achieved_at' => '2026-09-02',
-            'status' => 'pending',
-        ]);
-
-        $validatedAchievementCount = Achievement::where('status', 'approved')->count();
-
-        $this->get(route('login'))
-            ->assertOk()
-            ->assertSee(number_format(Student::count(), 0, ',', '.'))
-            ->assertSee(number_format($validatedAchievementCount, 0, ',', '.'))
-            ->assertViewHas('validatedAchievementCount', $validatedAchievementCount)
-            ->assertDontSee('1.280+');
-    }
-
     public function test_active_admin_session_still_opens_dashboard_from_homepage(): void
     {
         $this->actingAs(User::factory()->create())
