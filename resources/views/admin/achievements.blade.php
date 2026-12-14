@@ -298,18 +298,25 @@
                         <small class="text-secondary" style="font-size: .65rem;">Laporan Prestasi</small>
                     </span>
                 </a>
+                @php
+                    $authUser = Auth::user();
+                    $avatarPath = $authUser?->avatar_path ? ltrim($authUser->avatar_path, '/') : null;
+                    $avatarUrl = $avatarPath ? asset($avatarPath) : asset('images/default-avatar.png');
+                    $defaultAvatarUrl = asset('images/default-avatar.png');
+                    $userName = $authUser?->name ?? 'Pengguna';
+                @endphp
                 <div class="d-flex align-items-center gap-2">
                     <a href="{{ route('profile.show') }}"
                         class="btn btn-sm btn-light border rounded-circle text-primary p-0 overflow-hidden d-inline-flex align-items-center justify-content-center"
                         style="width: 38px; height: 38px;" aria-label="Profil akun">
-                        @if (Auth::user()->avatar_path)
-                            <img src="{{ asset('storage/' . Auth::user()->avatar_path) }}" class="profile-avatar-image"
-                                alt="Foto profil {{ Auth::user()->name }}">
-                        @else
-                            <i class="fa-solid fa-user"></i>
-                        @endif
+                        <img src="{{ $avatarUrl }}"
+                            data-fallback="{{ $defaultAvatarUrl }}"
+                            class="profile-avatar-image"
+                            alt="Foto profil {{ $userName }}"
+                            onerror="if (this.dataset.fallback && this.src !== this.dataset.fallback) { this.src = this.dataset.fallback; } else { this.style.display = 'none'; this.nextElementSibling.style.display = 'inline'; }">
+                        <i class="fa-solid fa-user" style="display:none;"></i>
                     </a>
-                    <a href="{{ route('profile.show') }}" class="d-none d-sm-inline text-secondary small text-decoration-none">{{ Auth::user()->name ?? 'Pengguna' }}</a>
+                    <a href="{{ route('profile.show') }}" class="d-none d-sm-inline text-secondary small text-decoration-none">{{ $userName }}</a>
                     <form action="{{ route('logout') }}" method="POST" class="m-0">
                         @csrf
                         <button class="btn btn-sm btn-outline-secondary rounded-circle" type="submit" aria-label="Keluar">
